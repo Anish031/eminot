@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Services | Eminot Lifesciences</title>
+  <meta name="description" content="End-to-end molecular biology solutions backed by decades of expertise — assay development, gene synthesis, sequencing and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>📞 <a id="topbarPhone" href="tel:+919620559413">+91 96205 59413</a> &nbsp;·&nbsp; ✉ <a id="topbarEmail" href="mailto:sales@eminotlifesciences.com">sales@eminotlifesciences.com</a></span>
+      <span>Serving Karnataka &amp; Beyond &nbsp;·&nbsp; Scientific Solutions You Can Trust</span>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img id="navLogoImg" src="logo.png" alt="Eminot Lifesciences" />
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="principals.html">Principals</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="detail-header">
+    <div class="container">
+      <div class="detail-header-inner">
+        <div class="detail-icon" style="background:#0e7d6e">🔬</div>
+        <div>
+          <p class="eyebrow light">Our Services</p>
+          <h1>Comprehensive Scientific Services</h1>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <p class="section-sub">End-to-end molecular biology solutions backed by decades of expertise and innovation.</p>
+      <div class="services-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="section why-section" id="why-us">
+    <div class="container">
+      <p class="eyebrow">Why Choose Us</p>
+      <h2>What Sets Eminot Apart</h2>
+      <p class="section-sub">A trusted partner committed to excellence, reliability, and outstanding service.</p>
+      <div class="why-grid" id="whyGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Need a Custom Research Solution?</h2>
+        <p>Talk to our scientific team about your project requirements and timelines.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-accent">Contact Our Experts</a>
+        <a id="ctaPhoneLink" href="tel:+919620559413" class="btn btn-ghost-dark">📞 +91 96205 59413</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img id="footerLogoImg" src="logo.png" alt="Eminot Lifesciences" class="footer-logo" />
+        <p id="footerTagline">Your trusted partner in scientific innovation and excellence. Serving Karnataka &amp; beyond since 2023.</p>
+        <div class="footer-contacts">
+          <a id="footerPhone" href="tel:+919620559413">📞 +91 96205 59413</a>
+          <a id="footerEmail" href="mailto:sales@eminotlifesciences.com">✉ sales@eminotlifesciences.com</a>
+        </div>
+      </div>
+      <div>
+        <h5>Our Products</h5>
+        <ul id="footerProductsList"></ul>
+      </div>
+      <div>
+        <h5>Our Services</h5>
+        <ul id="footerServicesList"></ul>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="principals.html">Principals</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <h5 style="margin-top:20px">Address</h5>
+        <address id="footerAddress">Shop No:1, #150, Ground Floor,<br>3rd Cross, Shanthi Nivas Layout,<br>Valagerahalli, Bengaluru – 560060.</address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Eminot Lifesciences. All rights reserved.</span>
+        <span id="footerBottomLine">Founded by Prabhakaran S &nbsp;·&nbsp; Est. 2023 &nbsp;·&nbsp; Serving Karnataka &amp; Beyond</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const site = loadSite();
+    const products = loadProducts();
+
+    document.getElementById('navLogoImg').src = logoSrc(site);
+    document.getElementById('footerLogoImg').src = logoSrc(site);
+
+    const phoneDigits = site.contact.phone.replace(/[^0-9+]/g, '');
+    ['topbarPhone', 'ctaPhoneLink', 'footerPhone'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = 'tel:' + phoneDigits;
+    });
+    document.getElementById('topbarPhone').textContent = site.contact.phone;
+    document.getElementById('ctaPhoneLink').textContent = '📞 ' + site.contact.phone;
+    document.getElementById('footerPhone').textContent = '📞 ' + site.contact.phone;
+
+    document.getElementById('topbarEmail').href = 'mailto:' + site.contact.emails[0];
+    document.getElementById('topbarEmail').textContent = site.contact.emails[0];
+    document.getElementById('footerEmail').href = 'mailto:' + site.contact.emails[0];
+    document.getElementById('footerEmail').textContent = '✉ ' + site.contact.emails[0];
+
+    document.getElementById('footerProductsList').innerHTML = products.map(p =>
+      `<li><a href="product.html?cat=${encodeURIComponent(p.slug)}">${p.title}</a></li>`
+    ).join('');
+    document.getElementById('footerServicesList').innerHTML = site.services.map(s => `<li>${s.title}</li>`).join('');
+
+    // ── Services ──
+    document.getElementById('servicesGrid').innerHTML = site.services.map((s, i) => `
+      <div class="service-card">
+        <div class="svc-num">${String(i + 1).padStart(2, '0')}</div>
+        <div class="svc-icon">${s.icon}</div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+        <a href="contact.html" class="svc-link">Enquire →</a>
+      </div>
+    `).join('');
+
+    // ── Why Choose Us ──
+    document.getElementById('whyGrid').innerHTML = site.whyUs.map(w => `
+      <div class="why-card"><div class="why-icon">${w.icon}</div><h4>${w.title}</h4></div>
+    `).join('');
+
+    // ── Hamburger ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+    }));
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+    const reveals = document.querySelectorAll('.service-card, .why-card');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('revealed'), i * 60);
+          ro.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => ro.observe(el));
+  </script>
+</body>
+</html>

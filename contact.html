@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | Eminot Lifesciences</title>
+  <meta name="description" content="Get in touch with Eminot Lifesciences for enquiries, quotes, or technical support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>📞 <a id="topbarPhone" href="tel:+919620559413">+91 96205 59413</a> &nbsp;·&nbsp; ✉ <a id="topbarEmail" href="mailto:sales@eminotlifesciences.com">sales@eminotlifesciences.com</a></span>
+      <span>Serving Karnataka &amp; Beyond &nbsp;·&nbsp; Scientific Solutions You Can Trust</span>
+    </div>
+  </div>
+
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img id="navLogoImg" src="logo.png" alt="Eminot Lifesciences" />
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="principals.html">Principals</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html" class="nav-cta">Contact Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- CONTACT -->
+  <section class="section contact-section" id="contact">
+    <div class="container contact-grid">
+
+      <div class="contact-info">
+        <p class="eyebrow">Get In Touch</p>
+        <h2>Contact Us</h2>
+        <p class="section-sub" style="text-align:left;margin-left:0">We'd love to hear from you. Reach out to our team for enquiries, quotes, or support.</p>
+
+        <div class="contact-items">
+          <div class="ci">
+            <div class="ci-icon">📞</div>
+            <div>
+              <p class="ci-label">Phone</p>
+              <a id="contactPhoneLink" href="tel:+919620559413" class="ci-value">+91 96205 59413</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">✉️</div>
+            <div id="contactEmails"></div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">📍</div>
+            <div>
+              <p class="ci-label">Location</p>
+              <a id="contactAddressLink" href="#" target="_blank" rel="noopener noreferrer" class="ci-value ci-address">Loading…</a>
+            </div>
+          </div>
+          <div class="ci">
+            <div class="ci-icon">🕒</div>
+            <div>
+              <p class="ci-label">Business Hours</p>
+              <span class="ci-value ci-hours" id="contactHours">Loading…</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="founder-card">
+          <div class="founder-avatar">PS</div>
+          <div>
+            <h4>Prabhakaran S</h4>
+            <p>Founder &amp; Director — 15+ years of expertise in the life sciences domain driving our commitment to quality and customer satisfaction.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <form id="contactForm" class="contact-form" novalidate>
+          <h3>Send Us a Message</h3>
+          <p class="form-note">Fill in the details below and we'll get back to you within 24 hours.</p>
+          <div class="form-row">
+            <label>Full Name <input id="fname" type="text" placeholder="Your full name" required /></label>
+          </div>
+          <div class="form-row two-col">
+            <label>Email Address <input id="femail" type="email" placeholder="your@email.com" required /></label>
+            <label>Phone Number <input id="fphone" type="tel" placeholder="+91 XXXXX XXXXX" required /></label>
+          </div>
+          <div class="form-row">
+            <label>Message <textarea id="fmessage" rows="5" placeholder="Tell us about your requirements..." required></textarea></label>
+          </div>
+          <button type="submit" id="submitBtn" class="btn btn-submit">Send Message ✉</button>
+          <p class="form-privacy">🔒 Your information is kept private and never shared.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SUCCESS DIALOG -->
+  <dialog id="submitDialog" class="alert-dialog">
+    <div class="dialog-inner">
+      <div class="dialog-icon" id="dialogIcon">✅</div>
+      <h3 id="dialogTitle">Message Sent!</h3>
+      <p id="dialogMsg">Thank you for reaching out. We'll get back to you within 24 hours.</p>
+      <button class="btn btn-accent" id="dialogClose">Close</button>
+    </div>
+  </dialog>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img id="footerLogoImg" src="logo.png" alt="Eminot Lifesciences" class="footer-logo" />
+        <p id="footerTagline">Your trusted partner in scientific innovation and excellence. Serving Karnataka &amp; beyond since 2023.</p>
+        <div class="footer-contacts">
+          <a id="footerPhone" href="tel:+919620559413">📞 +91 96205 59413</a>
+          <a id="footerEmail" href="mailto:sales@eminotlifesciences.com">✉ sales@eminotlifesciences.com</a>
+        </div>
+      </div>
+      <div>
+        <h5>Our Products</h5>
+        <ul id="footerProductsList"></ul>
+      </div>
+      <div>
+        <h5>Our Services</h5>
+        <ul id="footerServicesList"></ul>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="principals.html">Principals</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+        <h5 style="margin-top:20px">Address</h5>
+        <address id="footerAddress">Shop No:1, #150, Ground Floor,<br>3rd Cross, Shanthi Nivas Layout,<br>Valagerahalli, Bengaluru – 560060.</address>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 Eminot Lifesciences. All rights reserved.</span>
+        <span id="footerBottomLine">Founded by Prabhakaran S &nbsp;·&nbsp; Est. 2023 &nbsp;·&nbsp; Serving Karnataka &amp; Beyond</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script>
+    const site = loadSite();
+    const products = loadProducts();
+
+    document.getElementById('navLogoImg').src = logoSrc(site);
+    document.getElementById('footerLogoImg').src = logoSrc(site);
+
+    const phoneDigits = site.contact.phone.replace(/[^0-9+]/g, '');
+    ['topbarPhone', 'contactPhoneLink', 'footerPhone'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.href = 'tel:' + phoneDigits;
+    });
+    document.getElementById('topbarPhone').textContent = site.contact.phone;
+    document.getElementById('contactPhoneLink').textContent = site.contact.phone;
+    document.getElementById('footerPhone').textContent = '📞 ' + site.contact.phone;
+
+    document.getElementById('topbarEmail').href = 'mailto:' + site.contact.emails[0];
+    document.getElementById('topbarEmail').textContent = site.contact.emails[0];
+    document.getElementById('footerEmail').href = 'mailto:' + site.contact.emails[0];
+    document.getElementById('footerEmail').textContent = '✉ ' + site.contact.emails[0];
+
+    document.getElementById('footerProductsList').innerHTML = products.map(p =>
+      `<li><a href="product.html?cat=${encodeURIComponent(p.slug)}">${p.title}</a></li>`
+    ).join('');
+    document.getElementById('footerServicesList').innerHTML = site.services.map(s => `<li>${s.title}</li>`).join('');
+
+    document.getElementById('contactEmails').innerHTML = `<p class="ci-label">Email</p>` +
+      site.contact.emails.map(e => `<a href="mailto:${e}" class="ci-value">${e}</a>`).join('<br>');
+
+    document.getElementById('contactAddressLink').href = site.contact.mapLink;
+    document.getElementById('contactAddressLink').textContent = site.contact.address;
+    document.getElementById('contactHours').textContent = site.contact.hours;
+    document.getElementById('footerAddress').textContent = site.contact.address;
+
+    // ── Hamburger ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      hamburger.classList.remove('active');
+    }));
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 60));
+
+    // ── EmailJS ──
+    const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+
+    const contactForm = document.getElementById('contactForm');
+    const submitDialog = document.getElementById('submitDialog');
+    const dialogClose  = document.getElementById('dialogClose');
+    const submitBtn    = document.getElementById('submitBtn');
+
+    function showDialog(icon, title, msg) {
+      document.getElementById('dialogIcon').textContent  = icon;
+      document.getElementById('dialogTitle').textContent = title;
+      document.getElementById('dialogMsg').textContent   = msg;
+      submitDialog.showModal();
+    }
+
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const name    = document.getElementById('fname').value.trim();
+      const email   = document.getElementById('femail').value.trim();
+      const phone   = document.getElementById('fphone').value.trim();
+      const message = document.getElementById('fmessage').value.trim();
+      if (!name || !email || !phone || !message) {
+        showDialog('⚠️', 'All fields required', 'Please fill in every field before sending.');
+        return;
+      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          from_name: name, from_email: email, phone, message,
+          to_email: 'anishabraham031@gmail.com'
+        });
+        contactForm.reset();
+        showDialog('✅', 'Message Sent!', "Thank you for reaching out. We'll get back to you within 24 hours.");
+      } catch (err) {
+        showDialog('❌', 'Something went wrong', 'Could not send your message. Please call us at ' + site.contact.phone + '.');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Message ✉';
+      }
+    });
+    dialogClose.addEventListener('click', () => submitDialog.close());
+    submitDialog.addEventListener('click', e => { if (e.target === submitDialog) submitDialog.close(); });
+  </script>
+</body>
+</html>

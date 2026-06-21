@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin | Eminot Lifesciences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body.admin-body { background: var(--bg); }
+  .admin-shell { max-width: 1180px; margin: 0 auto; padding: 32px 4% 80px; }
+  .admin-topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:18px 0; border-bottom:1px solid var(--border); margin-bottom:22px; flex-wrap:wrap; }
+  .admin-topbar .brand { display:flex; align-items:center; gap:12px; }
+  .admin-topbar img { height:42px; max-width:160px; object-fit:contain; }
+  .admin-topbar h1 { font-size:22px; }
+  .admin-actions { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn-sm { padding:9px 16px; font-size:13px; border-radius:7px; }
+  .btn-danger { background:#c0392b; color:#fff; }
+  .btn-danger:hover { background:#962d22; }
+  .btn-outline { background:#fff; border:1.5px solid var(--border); color:var(--text); }
+  .btn-outline:hover { border-color:var(--primary); color:var(--primary); }
+
+  .login-wrap { max-width:380px; margin:90px auto; background:#fff; border-radius:18px; padding:40px; box-shadow:var(--shadow); text-align:center; }
+  .login-wrap h2 { margin-bottom:8px; }
+  .login-wrap p { color:var(--muted); font-size:14px; margin-bottom:24px; }
+  .login-wrap input { width:100%; border:1.5px solid var(--border); border-radius:9px; padding:12px 14px; font-size:14px; margin-bottom:14px; font-family:'Outfit',sans-serif; }
+  .login-error { color:#c0392b; font-size:13px; margin-bottom:10px; min-height:18px; }
+
+  .admin-tabs { display:flex; gap:6px; margin-bottom:26px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
+  .admin-tab-btn { background:none; border:none; padding:12px 18px; font-family:'Outfit',sans-serif; font-weight:600; font-size:14px; color:var(--muted); cursor:pointer; border-bottom:3px solid transparent; }
+  .admin-tab-btn.active { color:var(--primary); border-color:var(--primary); }
+  .admin-tab-panel { display:none; }
+  .admin-tab-panel.active { display:block; }
+
+  .admin-card { background:#fff; border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:20px; box-shadow:var(--shadow); }
+  .admin-card h3 { font-size:17px; margin-bottom:14px; color:var(--primary-dark); }
+  .field { margin-bottom:16px; display:flex; flex-direction:column; gap:6px; }
+  .field label { font-size:13px; font-weight:600; color:#3a5068; }
+  .field input, .field textarea { border:1.5px solid var(--border); border-radius:9px; padding:11px 13px; font-family:'Outfit',sans-serif; font-size:14px; background:var(--bg); width:100%; }
+  .field input:focus, .field textarea:focus { outline:none; border-color:var(--primary); background:#fff; }
+  .field-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .field-row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .field-hint { font-size:11px; color:var(--muted); }
+  textarea { min-height:80px; }
+  textarea.tall { min-height:130px; }
+
+  .image-upload-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+  .image-preview { width:120px; height:70px; border:1.5px dashed var(--border); border-radius:10px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:var(--bg); flex-shrink:0; }
+  .image-preview img { max-width:100%; max-height:100%; object-fit:contain; }
+  .image-preview.lab-preview { width:160px; height:100px; }
+
+  .repeat-list { display:flex; flex-direction:column; gap:12px; margin-bottom:14px; }
+  .repeat-item { border:1px solid var(--border); border-radius:10px; padding:14px; background:var(--bg); position:relative; }
+  .repeat-item .ri-remove { position:absolute; top:10px; right:10px; background:#c0392b; color:#fff; border:none; border-radius:6px; width:24px; height:24px; cursor:pointer; font-size:13px; line-height:1; }
+  .repeat-item .ri-grid { display:grid; grid-template-columns: 80px 1fr; gap:10px; }
+  .repeat-item .ri-grid.full { grid-template-columns: 1fr; }
+  .repeat-item input, .repeat-item textarea { border:1.5px solid var(--border); border-radius:7px; padding:8px 10px; font-size:13px; font-family:'Outfit',sans-serif; width:100%; }
+
+  .cat-list { display:flex; flex-direction:column; gap:14px; }
+  .cat-row { background:#fff; border:1px solid var(--border); border-radius:14px; padding:18px 20px; display:flex; align-items:center; gap:16px; box-shadow:var(--shadow); }
+  .cat-row .cr-icon { width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; color:#fff; }
+  .cat-row .cr-info { flex:1; min-width:0; }
+  .cat-row h3 { font-size:18px; margin-bottom:2px; }
+  .cat-row .cr-meta { font-size:12px; color:var(--muted); }
+  .cat-row .cr-actions { display:flex; gap:8px; flex-shrink:0; }
+  .cat-add-btn { margin-top:18px; }
+
+  .modal-overlay { position:fixed; inset:0; background:rgba(7,25,55,0.55); display:none; align-items:center; justify-content:center; z-index:2000; padding:20px; backdrop-filter:blur(3px); }
+  .modal-overlay.open { display:flex; }
+  .modal-box { background:#fff; border-radius:18px; width:min(680px,100%); max-height:88vh; overflow-y:auto; padding:32px; box-shadow:0 24px 64px rgba(0,0,0,0.3); }
+  .modal-box h2 { margin-bottom:18px; }
+  .modal-footer { display:flex; justify-content:flex-end; gap:10px; margin-top:24px; padding-top:18px; border-top:1px solid var(--border); }
+  .swatch-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:4px; }
+  .swatch { width:28px; height:28px; border-radius:50%; cursor:pointer; border:2px solid transparent; }
+  .swatch.active { border-color:#000; }
+
+  .save-bar { display:flex; justify-content:flex-end; gap:10px; margin-top:6px; }
+  .toast { position:fixed; bottom:24px; right:24px; background:#0a3d7a; color:#fff; padding:14px 22px; border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,0.25); font-size:14px; font-weight:600; z-index:3000; opacity:0; transform:translateY(12px); transition:opacity .25s, transform .25s; }
+  .toast.show { opacity:1; transform:none; }
+
+  @media (max-width:700px){ .field-row, .field-row3 { grid-template-columns:1fr; } .repeat-item .ri-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="admin-body">
+
+  <div class="login-wrap" id="loginWrap">
+    <h2>Admin Login</h2>
+    <p>Sign in to manage the Eminot Lifesciences website.</p>
+    <div class="login-error" id="loginError"></div>
+    <input type="password" id="loginPassword" placeholder="Enter admin password" />
+    <button class="btn btn-accent" style="width:100%" id="loginBtn">Sign In</button>
+    <p class="field-hint" style="margin-top:14px">Client-side gate for a small team. Default password: <strong>eminot2026</strong></p>
+  </div>
+
+  <div class="admin-shell" id="adminShell" style="display:none">
+    <div class="admin-topbar">
+      <div class="brand">
+        <img id="adminLogoImg" src="logo.png" alt="Eminot Lifesciences" />
+        <h1>Website Admin</h1>
+      </div>
+      <div class="admin-actions">
+        <a href="index.html" class="btn btn-outline btn-sm" target="_blank">View Site ↗</a>
+        <button class="btn btn-outline btn-sm" id="resetAllBtn">Reset Everything</button>
+        <button class="btn btn-danger btn-sm" id="logoutBtn">Log Out</button>
+      </div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" data-tab="content">Site Content</button>
+      <button class="admin-tab-btn" data-tab="products">Product Categories</button>
+    </div>
+
+    <div class="admin-tab-panel active" id="tab-content">
+
+      <div class="admin-card">
+        <h3>Logo &amp; Images</h3>
+        <div class="image-upload-row">
+          <div class="image-preview" id="logoPreviewWrap"><img id="logoPreview" src="logo.png" alt="logo preview" /></div>
+          <div>
+            <label class="field-hint" style="display:block;margin-bottom:6px">Site Logo (used in header &amp; footer)</label>
+            <input type="file" id="logoUpload" accept="image/*" />
+          </div>
+        </div>
+        <div class="image-upload-row" style="margin-top:18px">
+          <div class="image-preview lab-preview" id="labPreviewWrap"><img id="labPreview" src="lab.png" alt="lab preview" /></div>
+          <div>
+            <label class="field-hint" style="display:block;margin-bottom:6px">About Us Image</label>
+            <input type="file" id="labUpload" accept="image/*" />
+          </div>
+        </div>
+        <p class="field-hint" style="margin-top:12px">Uploaded images are saved in this browser and used instead of the original files. Use images under ~2MB for best performance.</p>
+      </div>
+
+      <div class="admin-card">
+        <h3>Hero Section</h3>
+        <div class="field"><label>Tag line (small text above title)</label><input id="hTag" /></div>
+        <div class="field-row3">
+          <div class="field"><label>Title — Line 1</label><input id="hTitle1" /></div>
+          <div class="field"><label>Title — Emphasized word</label><input id="hTitleEm" /></div>
+          <div class="field"><label>Title — Line 2</label><input id="hTitle2" /></div>
+        </div>
+        <div class="field"><label>Subheading</label><textarea id="hSub" class="tall"></textarea></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>About Us</h3>
+        <div class="field-row">
+          <div class="field"><label>Heading — Line 1</label><input id="aH1" /></div>
+          <div class="field"><label>Heading — Line 2</label><input id="aH2" /></div>
+        </div>
+        <div class="field"><label>Paragraphs (one per line)</label><textarea id="aParas" class="tall"></textarea></div>
+        <div class="field-row">
+          <div class="field"><label>Badge Number (e.g. 2+)</label><input id="aBadgeNum" /></div>
+          <div class="field"><label>Badge Text</label><input id="aBadgeText" /></div>
+        </div>
+        <div class="field"><label>Vision</label><textarea id="aVision"></textarea></div>
+        <div class="field"><label>Mission</label><textarea id="aMission"></textarea></div>
+
+        <h3 style="margin-top:24px">Founders / Team</h3>
+        <div class="repeat-list" id="foundersList"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="addFounderBtn">+ Add Person</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>Our Principals</h3>
+        <div class="field"><label>Intro line</label><input id="pIntro" /></div>
+        <h4 style="font-size:14px;margin:14px 0 8px;color:var(--primary-dark)">Direct Authorized Partners</h4>
+        <div class="repeat-list" id="directList"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="addDirectBtn">+ Add Partner</button>
+        <h4 style="font-size:14px;margin:22px 0 8px;color:var(--primary-dark)">Sub-Dealer Brands</h4>
+        <div class="repeat-list" id="subList"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="addSubBtn">+ Add Sub-Dealer</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>Our Services</h3>
+        <div class="repeat-list" id="servicesList"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="addServiceBtn">+ Add Service</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>Why Choose Us</h3>
+        <div class="repeat-list" id="whyList"></div>
+        <button type="button" class="btn btn-outline btn-sm" id="addWhyBtn">+ Add Reason</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>Contact Details</h3>
+        <div class="field"><label>Phone</label><input id="cPhone" /></div>
+        <div class="field"><label>Emails (one per line)</label><textarea id="cEmails"></textarea></div>
+        <div class="field"><label>Address</label><textarea id="cAddress"></textarea></div>
+        <div class="field"><label>Google Maps Link</label><input id="cMapLink" /></div>
+        <div class="field"><label>Business Hours</label><input id="cHours" /></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Footer</h3>
+        <div class="field"><label>Tagline</label><textarea id="fTagline"></textarea></div>
+        <div class="field"><label>Bottom line</label><input id="fBottomLine" /></div>
+      </div>
+
+      <div class="save-bar">
+        <button class="btn btn-outline btn-sm" id="resetContentBtn">Reset Content to Defaults</button>
+        <button class="btn btn-accent" id="saveContentBtn">Save All Site Content</button>
+      </div>
+    </div>
+
+    <div class="admin-tab-panel" id="tab-products">
+      <p class="section-sub" style="text-align:left;margin:0 0 20px;max-width:none">
+        Add, edit or remove product categories. Each category page (visible when a visitor clicks "Know More") shows the full description and sub-category list below.
+      </p>
+      <div class="cat-list" id="catList"></div>
+      <button class="btn btn-accent cat-add-btn" id="addCatBtn">+ Add New Category</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+      <h2 id="modalTitle">Edit Category</h2>
+      <form id="catForm">
+        <div class="field">
+          <label>Category Title</label>
+          <input type="text" id="fcTitle" required placeholder="e.g. Antibodies & Immunoassays" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Icon (emoji)</label>
+            <input type="text" id="fcIcon" required maxlength="4" placeholder="🧫" />
+          </div>
+          <div class="field">
+            <label>Accent Color</label>
+            <input type="text" id="fcColor" required placeholder="#0a4fa8" />
+            <div class="swatch-row" id="swatchRow"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Short Summary (shown on homepage card)</label>
+          <textarea id="fcSummary" required style="min-height:70px"></textarea>
+        </div>
+        <div class="field">
+          <label>Full Description (one paragraph per line — shown on category page)</label>
+          <textarea id="fcDescription" class="tall" required></textarea>
+        </div>
+        <div class="field">
+          <label>Sub-Categories (one per line)</label>
+          <textarea id="fcSubcategories" class="tall" required></textarea>
+        </div>
+        <input type="hidden" id="fcSlug" />
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="cancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-accent" id="saveBtn">Save Category</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="data.js"></script>
+  <script>
+    const ADMIN_PASSWORD_KEY = 'eminotAdminAuth';
+    const ADMIN_PASSWORD = 'eminot2026';
+
+    const loginWrap = document.getElementById('loginWrap');
+    const adminShell = document.getElementById('adminShell');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginError = document.getElementById('loginError');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const toast = document.getElementById('toast');
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function showAdmin() {
+      loginWrap.style.display = 'none';
+      adminShell.style.display = 'block';
+      initContentTab();
+      renderCatList();
+    }
+    function checkAuth() {
+      if (sessionStorage.getItem(ADMIN_PASSWORD_KEY) === 'true') showAdmin();
+    }
+    loginBtn.addEventListener('click', () => {
+      if (loginPassword.value === ADMIN_PASSWORD) {
+        sessionStorage.setItem(ADMIN_PASSWORD_KEY, 'true');
+        showAdmin();
+      } else {
+        loginError.textContent = 'Incorrect password. Please try again.';
+      }
+    });
+    loginPassword.addEventListener('keydown', e => { if (e.key === 'Enter') loginBtn.click(); });
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(ADMIN_PASSWORD_KEY);
+      location.reload();
+    });
+    checkAuth();
+
+    document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.admin-tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      if (!confirm('Reset ALL site content and product categories to factory defaults? This cannot be undone.')) return;
+      resetSite();
+      resetProducts();
+      initContentTab();
+      renderCatList();
+      showToast('Everything reset to defaults');
+    });
+
+    let workingSite = null;
+
+    function initContentTab() {
+      workingSite = loadSite();
+      const s = workingSite;
+
+      document.getElementById('logoPreview').src = logoSrc(s);
+      document.getElementById('labPreview').src = labSrc(s);
+      document.getElementById('adminLogoImg').src = logoSrc(s);
+
+      document.getElementById('hTag').value = s.hero.tag;
+      document.getElementById('hTitle1').value = s.hero.titleLine1;
+      document.getElementById('hTitleEm').value = s.hero.titleEm;
+      document.getElementById('hTitle2').value = s.hero.titleLine2;
+      document.getElementById('hSub').value = s.hero.sub;
+
+      document.getElementById('aH1').value = s.about.heading1;
+      document.getElementById('aH2').value = s.about.heading2;
+      document.getElementById('aParas').value = s.about.paragraphs.join('\n');
+      document.getElementById('aBadgeNum').value = s.about.badgeNumber;
+      document.getElementById('aBadgeText').value = s.about.badgeText;
+      document.getElementById('aVision').value = s.about.vision;
+      document.getElementById('aMission').value = s.about.mission;
+
+      renderRepeatList('foundersList', s.founders, [
+        { key: 'initials', label: 'Initials', small: true },
+        { key: 'name', label: 'Name' },
+        { key: 'role', label: 'Role' },
+        { key: 'desc', label: 'Description', area: true }
+      ]);
+
+      document.getElementById('pIntro').value = s.principals.intro;
+      renderRepeatList('directList', s.principals.direct, [
+        { key: 'mono', label: 'Short Code', small: true },
+        { key: 'title', label: 'Brand Name' },
+        { key: 'desc', label: 'Description', area: true }
+      ]);
+      renderRepeatList('subList', s.principals.sub, [
+        { key: 'title', label: 'Brand Name' },
+        { key: 'desc', label: 'Description', area: true }
+      ], true);
+
+      renderRepeatList('servicesList', s.services, [
+        { key: 'icon', label: 'Icon', small: true },
+        { key: 'title', label: 'Title' },
+        { key: 'desc', label: 'Description', area: true }
+      ]);
+
+      renderRepeatList('whyList', s.whyUs, [
+        { key: 'icon', label: 'Icon', small: true },
+        { key: 'title', label: 'Title' }
+      ], true);
+
+      document.getElementById('cPhone').value = s.contact.phone;
+      document.getElementById('cEmails').value = s.contact.emails.join('\n');
+      document.getElementById('cAddress').value = s.contact.address;
+      document.getElementById('cMapLink').value = s.contact.mapLink;
+      document.getElementById('cHours').value = s.contact.hours;
+
+      document.getElementById('fTagline').value = s.footer.tagline;
+      document.getElementById('fBottomLine').value = s.footer.bottomLine;
+    }
+
+    function renderRepeatList(containerId, items, fields, fullWidth) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = items.map((item, idx) => `
+        <div class="repeat-item" data-idx="${idx}">
+          <button type="button" class="ri-remove" data-remove="${idx}">✕</button>
+          <div class="ri-grid ${fullWidth ? 'full' : ''}">
+            ${fields.map(f => `
+              <div>
+                <label class="field-hint" style="display:block;margin-bottom:4px">${f.label}</label>
+                ${f.area
+                  ? `<textarea data-field="${f.key}" style="min-height:54px">${escapeHtml(item[f.key] || '')}</textarea>`
+                  : `<input data-field="${f.key}" value="${escapeAttr(item[f.key] || '')}" style="${f.small ? 'max-width:90px' : ''}" />`
+                }
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('') || '<p class="field-hint">No items yet — add one below.</p>';
+
+      container.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          items.splice(Number(btn.dataset.remove), 1);
+          renderRepeatList(containerId, items, fields, fullWidth);
+        });
+      });
+      container.querySelectorAll('[data-field]').forEach(input => {
+        input.addEventListener('input', () => {
+          const idx = Number(input.closest('.repeat-item').dataset.idx);
+          items[idx][input.dataset.field] = input.value;
+        });
+      });
+    }
+
+    function escapeHtml(str) { return String(str).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+    function escapeAttr(str) { return String(str).replace(/"/g, '&quot;'); }
+
+    document.getElementById('addFounderBtn').addEventListener('click', () => {
+      workingSite.founders.push({ initials: '', name: '', role: '', desc: '' });
+      renderRepeatList('foundersList', workingSite.founders, [
+        { key: 'initials', label: 'Initials', small: true }, { key: 'name', label: 'Name' },
+        { key: 'role', label: 'Role' }, { key: 'desc', label: 'Description', area: true }
+      ]);
+    });
+    document.getElementById('addDirectBtn').addEventListener('click', () => {
+      workingSite.principals.direct.push({ mono: '', title: '', desc: '' });
+      renderRepeatList('directList', workingSite.principals.direct, [
+        { key: 'mono', label: 'Short Code', small: true }, { key: 'title', label: 'Brand Name' },
+        { key: 'desc', label: 'Description', area: true }
+      ]);
+    });
+    document.getElementById('addSubBtn').addEventListener('click', () => {
+      workingSite.principals.sub.push({ title: '', desc: '' });
+      renderRepeatList('subList', workingSite.principals.sub, [
+        { key: 'title', label: 'Brand Name' }, { key: 'desc', label: 'Description', area: true }
+      ], true);
+    });
+    document.getElementById('addServiceBtn').addEventListener('click', () => {
+      workingSite.services.push({ icon: '🧪', title: '', desc: '' });
+      renderRepeatList('servicesList', workingSite.services, [
+        { key: 'icon', label: 'Icon', small: true }, { key: 'title', label: 'Title' },
+        { key: 'desc', label: 'Description', area: true }
+      ]);
+    });
+    document.getElementById('addWhyBtn').addEventListener('click', () => {
+      workingSite.whyUs.push({ icon: '✅', title: '' });
+      renderRepeatList('whyList', workingSite.whyUs, [
+        { key: 'icon', label: 'Icon', small: true }, { key: 'title', label: 'Title' }
+      ], true);
+    });
+
+    function handleImageUpload(inputEl, previewEl, siteKey) {
+      inputEl.addEventListener('change', () => {
+        const file = inputEl.files[0];
+        if (!file) return;
+        if (file.size > 4 * 1024 * 1024) {
+          showToast('Image too large — please use a file under 4MB');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          workingSite.images[siteKey] = reader.result;
+          previewEl.src = reader.result;
+          showToast('Image ready — click "Save All Site Content" to publish');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    handleImageUpload(document.getElementById('logoUpload'), document.getElementById('logoPreview'), 'logo');
+    handleImageUpload(document.getElementById('labUpload'), document.getElementById('labPreview'), 'lab');
+
+    document.getElementById('saveContentBtn').addEventListener('click', () => {
+      const s = workingSite;
+      s.hero.tag = document.getElementById('hTag').value;
+      s.hero.titleLine1 = document.getElementById('hTitle1').value;
+      s.hero.titleEm = document.getElementById('hTitleEm').value;
+      s.hero.titleLine2 = document.getElementById('hTitle2').value;
+      s.hero.sub = document.getElementById('hSub').value;
+
+      s.about.heading1 = document.getElementById('aH1').value;
+      s.about.heading2 = document.getElementById('aH2').value;
+      s.about.paragraphs = document.getElementById('aParas').value.split('\n').map(x => x.trim()).filter(Boolean);
+      s.about.badgeNumber = document.getElementById('aBadgeNum').value;
+      s.about.badgeText = document.getElementById('aBadgeText').value;
+      s.about.vision = document.getElementById('aVision').value;
+      s.about.mission = document.getElementById('aMission').value;
+
+      s.principals.intro = document.getElementById('pIntro').value;
+
+      s.contact.phone = document.getElementById('cPhone').value;
+      s.contact.emails = document.getElementById('cEmails').value.split('\n').map(x => x.trim()).filter(Boolean);
+      s.contact.address = document.getElementById('cAddress').value;
+      s.contact.mapLink = document.getElementById('cMapLink').value;
+      s.contact.hours = document.getElementById('cHours').value;
+
+      s.footer.tagline = document.getElementById('fTagline').value;
+      s.footer.bottomLine = document.getElementById('fBottomLine').value;
+
+      saveSite(s);
+      showToast('Site content saved ✓');
+    });
+
+    document.getElementById('resetContentBtn').addEventListener('click', () => {
+      if (!confirm('Reset all Site Content fields to the original defaults?')) return;
+      resetSite();
+      initContentTab();
+      showToast('Site content reset to defaults');
+    });
+
+    const catList = document.getElementById('catList');
+    const modalOverlay = document.getElementById('modalOverlay');
+    const catForm = document.getElementById('catForm');
+    const modalTitle = document.getElementById('modalTitle');
+    const SWATCHES = ['#0a4fa8','#0e7d6e','#5a0ea8','#0e6b4a','#b05c00','#0a3d7a','#c0392b','#16a085'];
+
+    function slugify(str) {
+      return str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+
+    function renderCatList() {
+      const products = loadProducts();
+      catList.innerHTML = products.map(p => `
+        <div class="cat-row">
+          <div class="cr-icon" style="background:${p.color}">${p.icon}</div>
+          <div class="cr-info">
+            <h3>${p.title}</h3>
+            <div class="cr-meta">${p.subcategories.length} sub-categories &nbsp;·&nbsp; /product.html?cat=${p.slug}</div>
+          </div>
+          <div class="cr-actions">
+            <button class="btn btn-outline btn-sm" data-edit="${p.slug}">Edit</button>
+            <button class="btn btn-danger btn-sm" data-delete="${p.slug}">Delete</button>
+          </div>
+        </div>
+      `).join('');
+      catList.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => openEditor(btn.dataset.edit)));
+      catList.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', () => deleteCategory(btn.dataset.delete)));
+    }
+
+    function openEditor(slug) {
+      const products = loadProducts();
+      const p = slug ? products.find(x => x.slug === slug) : null;
+      modalTitle.textContent = p ? 'Edit Category' : 'Add New Category';
+      document.getElementById('fcSlug').value = p ? p.slug : '';
+      document.getElementById('fcTitle').value = p ? p.title : '';
+      document.getElementById('fcIcon').value = p ? p.icon : '🧪';
+      document.getElementById('fcColor').value = p ? p.color : SWATCHES[0];
+      document.getElementById('fcSummary').value = p ? p.summary : '';
+      document.getElementById('fcDescription').value = p ? p.description.join('\n') : '';
+      document.getElementById('fcSubcategories').value = p ? p.subcategories.join('\n') : '';
+      renderSwatches(document.getElementById('fcColor').value);
+      modalOverlay.classList.add('open');
+    }
+
+    function renderSwatches(active) {
+      const row = document.getElementById('swatchRow');
+      row.innerHTML = SWATCHES.map(c => `<div class="swatch ${c === active ? 'active' : ''}" style="background:${c}" data-color="${c}"></div>`).join('');
+      row.querySelectorAll('.swatch').forEach(sw => {
+        sw.addEventListener('click', () => {
+          document.getElementById('fcColor').value = sw.dataset.color;
+          renderSwatches(sw.dataset.color);
+        });
+      });
+    }
+
+    document.getElementById('cancelBtn').addEventListener('click', () => modalOverlay.classList.remove('open'));
+    modalOverlay.addEventListener('click', e => { if (e.target === modalOverlay) modalOverlay.classList.remove('open'); });
+
+    catForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const products = loadProducts();
+      const existingSlug = document.getElementById('fcSlug').value;
+      const title = document.getElementById('fcTitle').value.trim();
+      const newSlug = existingSlug || slugify(title);
+      const entry = {
+        slug: newSlug,
+        icon: document.getElementById('fcIcon').value.trim() || '🧪',
+        color: document.getElementById('fcColor').value.trim() || '#0a3d7a',
+        title,
+        summary: document.getElementById('fcSummary').value.trim(),
+        description: document.getElementById('fcDescription').value.split('\n').map(s => s.trim()).filter(Boolean),
+        subcategories: document.getElementById('fcSubcategories').value.split('\n').map(s => s.trim()).filter(Boolean)
+      };
+      const idx = products.findIndex(p => p.slug === existingSlug);
+      if (idx >= 0) products[idx] = entry; else products.push(entry);
+      saveProducts(products);
+      modalOverlay.classList.remove('open');
+      renderCatList();
+      showToast('Category saved ✓');
+    });
+
+    function deleteCategory(slug) {
+      if (!confirm('Delete this category? This cannot be undone.')) return;
+      saveProducts(loadProducts().filter(p => p.slug !== slug));
+      renderCatList();
+      showToast('Category deleted');
+    }
+
+    document.getElementById('addCatBtn').addEventListener('click', () => openEditor(null));
+  </script>
+</body>
+</html>
